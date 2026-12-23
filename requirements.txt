@@ -1,8 +1,10 @@
+# Dependencias del núcleo (cifrado y portadoras). La interfaz gráfica está en requirements-gui.txt.
 numpy
-opencv-python
 pillow
 cryptography
-pytest
-click
-scipy
-matplotlib
+pydub
+pypdf
+python-docx
+pymongo
+# pydub necesita audioop, que se quitó de la biblioteca estándar en Python 3.13.
+audioop-lts; python_version >= "3.13"

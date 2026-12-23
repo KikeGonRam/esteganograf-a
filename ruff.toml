@@ -1,0 +1,10 @@
+line-length = 120
+target-version = "py312"
+
+[lint]
+# E9 y F: errores de sintaxis y fallos reales (imports sin usar, variables indefinidas).
+select = ["E9", "F"]
+
+[lint.per-file-ignores]
+# En gui.py la instancia de QApplication debe existir aunque no se use directamente.
+"src/steganografia/gui.py" = ["F841"]

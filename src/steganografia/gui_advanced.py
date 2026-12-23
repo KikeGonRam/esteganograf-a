@@ -4,16 +4,14 @@ import os
 from pymongo import MongoClient
 from PyQt5.QtWidgets import (
     QApplication, QWidget, QTabWidget, QVBoxLayout, QHBoxLayout, QLabel, QPushButton, QListWidget, QFileDialog,
-    QLineEdit, QMessageBox, QProgressBar, QGroupBox, QFormLayout, QSpinBox, QCheckBox, QScrollArea, QComboBox, QSplitter
+    QLineEdit, QMessageBox, QProgressBar, QGroupBox, QFormLayout, QSpinBox, QCheckBox, QComboBox
 )
-from PyQt5.QtGui import QPixmap, QIcon, QFont, QColor
-from PyQt5.QtCore import Qt, QSize, QTranslator, QLocale
+from PyQt5.QtGui import QPixmap, QFont
+from PyQt5.QtCore import Qt, QTranslator
 import pathlib
 import base64
 from zip import ZipSteganography
 from docx_steg import DocxSteganography
-import sys
-import pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 from utils.crypto import encrypt_message, decrypt_message
 import sys
