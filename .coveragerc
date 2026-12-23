@@ -1,0 +1,11 @@
+[run]
+source = src
+# Las interfaces gráficas necesitan pantalla; se cubren con pruebas manuales.
+omit =
+    src/steganografia/gui.py
+    src/steganografia/gui_advanced.py
+    src/steganografia/gui_qt.py
+
+[report]
+fail_under = 90
+show_missing = True

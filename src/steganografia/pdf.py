@@ -1,15 +1,18 @@
-import PyPDF2
+"""Esteganografía en PDF: el mensaje se guarda en el metadato personalizado ``/HiddenData``."""
+
 import base64
-import os
 from typing import Optional
+
+import pypdf
+
 
 class PDFSteganography:
     @staticmethod
     def encode(input_pdf_path: str, output_pdf_path: str, secret_data: str, password: Optional[str] = None) -> None:
         # Codifica datos en base64 y los inserta como metadato personalizado en el PDF
         with open(input_pdf_path, 'rb') as f:
-            reader = PyPDF2.PdfReader(f)
-            writer = PyPDF2.PdfWriter()
+            reader = pypdf.PdfReader(f)
+            writer = pypdf.PdfWriter()
             for page in reader.pages:
                 writer.add_page(page)
             # Cifrado opcional
@@ -28,7 +31,7 @@ class PDFSteganography:
     @staticmethod
     def decode(stego_pdf_path: str, password: Optional[str] = None) -> str:
         with open(stego_pdf_path, 'rb') as f:
-            reader = PyPDF2.PdfReader(f)
+            reader = pypdf.PdfReader(f)
             metadata = reader.metadata
             if not metadata or '/HiddenData' not in metadata:
                 raise ValueError('No se encontró mensaje oculto en el PDF.')

@@ -1,24 +1,21 @@
-from setuptools import setup, find_packages
+from setuptools import find_packages, setup
 
 setup(
-    name='steganografia_avanzada',
-    version='0.1.0',
-    description='Proyecto avanzado de esteganografía en imágenes, audio y video',
-    author='Tu Nombre',
-    packages=find_packages(where='src'),
-    package_dir={'': 'src'},
+    name="steganografia_avanzada",
+    version="0.2.0",
+    description="Esteganografía en imágenes, audio, PDF, ZIP y DOCX con cifrado por contraseña",
+    author="KikeGonRam",
+    packages=find_packages(where="src"),
+    package_dir={"": "src"},
+    python_requires=">=3.12",
     install_requires=[
-        'numpy',
-        'opencv-python',
-        'pillow',
-        'cryptography',
-        'click',
-        'scipy',
-        'matplotlib',
+        "numpy",
+        "pillow",
+        "cryptography",
+        "pydub",
+        "pypdf",
+        "python-docx",
+        "pymongo",
+        'audioop-lts; python_version >= "3.13"',
     ],
-    entry_points={
-        'console_scripts': [
-            'stegano-cli=src.cli:main',
-        ],
-    },
 )
